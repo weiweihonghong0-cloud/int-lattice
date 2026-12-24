@@ -81,10 +81,10 @@ fn main {
 
     // 2. Noisy lattice decoding (Babai nearest-plane vs exact Schnorr-Euchner CVP)
     let code_basis = @types.IntMat::from_ints([
-      [12, 3, -4, 2],
-      [2, 11, 5, -3],
-      [-3, 2, 13, 4],
-      [4, -5, 2, 11],
+      [12, 3, -2, 1],
+      [1, 11, 3, -2],
+      [-2, 1, 13, 2],
+      [2, -3, 1, 11],
     ])
     let tx_coords = [2N, -3N, 1N, 4N]
     let codeword = code_basis.mul_left_vec(tx_coords)

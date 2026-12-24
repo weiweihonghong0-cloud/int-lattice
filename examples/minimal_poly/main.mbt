@@ -56,7 +56,7 @@ fn main {
       1000000000000000N, // 1
        623489801858734N, // beta
        388739533021843N, // beta^2
-       242375133587778N, // beta^3
+       242375134418445N, // beta^3
     ]
     let beta_poly = @lll.find_integer_relation(beta_vals, 1N)
     println("3. cos(2*pi/7)          ->  \{format_poly(beta_poly)}")
