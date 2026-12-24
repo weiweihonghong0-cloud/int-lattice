@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "int-lattice/int-lattice/bkz"
+
+import {
+  "int-lattice/int-lattice/lll",
+  "int-lattice/int-lattice/types",
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bkz_reduce(@types.IntMat, options? : BkzOptions) -> BkzResult raise @types.LatticeError
+
+pub fn cvp_babai(@types.IntMat, Array[@bigint.BigInt]) -> CvpResult raise @types.LatticeError
+
+pub fn cvp_babai_raw(@types.IntMat, Array[@bigint.BigInt]) -> CvpResult raise @types.LatticeError
+
+pub fn cvp_exact(@types.IntMat, Array[@bigint.BigInt], max_nodes? : Int) -> CvpResult raise @types.LatticeError
+
+pub fn enum_projected_svp(@lll.GsoResult, Int, Int, max_nodes? : Int) -> ProjectedSvpResult raise @types.LatticeError
+
+pub fn svp_exact(@types.IntMat, max_nodes? : Int) -> SvpResult raise @types.LatticeError
+
+// Errors
+
+// Types and methods
+pub struct BkzOptions {
+  block_size : Int
+  delta : @types.BigRat
+  max_tours : Int
+  max_enum_nodes : Int
+} derive(Eq, @debug.Debug)
+pub fn BkzOptions::default() -> Self raise @types.LatticeError
+pub fn BkzOptions::new(Int, delta? : @types.BigRat, max_tours? : Int, max_enum_nodes? : Int) -> Self raise @types.LatticeError
+
+pub struct BkzResult {
+  basis : @types.IntMat
+  transform : @types.IntMat
+  tours : Int
+  insertions : Int
+  nodes_visited : Int
+} derive(Eq, @debug.Debug)
+
+pub struct CvpResult {
+  closest : Array[@bigint.BigInt]
+  coords : Array[@bigint.BigInt]
+  dist_sq : @bigint.BigInt
+  nodes_visited : Int
+} derive(Eq, @debug.Debug)
+
+pub struct ProjectedSvpResult {
+  coords : Array[@bigint.BigInt]
+  proj_norm_sq : @types.BigRat
+  nodes_visited : Int
+} derive(Eq, @debug.Debug)
+
+pub struct SvpResult {
+  vector : Array[@bigint.BigInt]
+  coords : Array[@bigint.BigInt]
+  norm_sq : @bigint.BigInt
+  nodes_visited : Int
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
