@@ -1,0 +1,7 @@
+import {
+  "int-lattice/int-lattice/types",
+  "int-lattice/int-lattice/lll",
+  "int-lattice/int-lattice/bkz",
+}
+
+pkgtype(kind: "executable")
