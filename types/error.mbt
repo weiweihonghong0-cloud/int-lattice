@@ -1,6 +1,6 @@
 ///|
 /// Errors raised by exact integer matrix and lattice operations.
-pub suberror LatticeError {
+pub(all) suberror LatticeError {
   /// Two operands have incompatible matrix or vector dimensions.
   DimensionMismatch(String)
   /// A requested dimension or shape is non-positive or malformed.

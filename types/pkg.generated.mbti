@@ -30,7 +30,7 @@ pub fn vec_scale(@bigint.BigInt, Array[@bigint.BigInt]) -> Array[@bigint.BigInt]
 pub fn vec_sub(Array[@bigint.BigInt], Array[@bigint.BigInt]) -> Array[@bigint.BigInt] raise LatticeError
 
 // Errors
-pub suberror LatticeError {
+pub(all) suberror LatticeError {
   DimensionMismatch(String)
   InvalidDimension(String)
   InvalidParameter(String)
