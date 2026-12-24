@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "int-lattice/int-lattice/lll"
+
+import {
+  "int-lattice/int-lattice/types",
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn find_integer_relation(Array[@bigint.BigInt], @bigint.BigInt) -> Array[@bigint.BigInt] raise @types.LatticeError
+
+pub fn gram_schmidt_exact(@types.IntMat) -> GsoResult raise @types.LatticeError
+
+pub fn lll_reduce(@types.IntMat, options? : LllOptions) -> LllResult raise @types.LatticeError
+
+pub fn verify_lll(@types.IntMat, LllResult) -> Bool raise @types.LatticeError
+
+// Errors
+
+// Types and methods
+pub struct GsoResult {
+  mu : Array[Array[@types.BigRat]]
+  b_star_sq : Array[@types.BigRat]
+  b_star : Array[Array[@types.BigRat]]
+} derive(Eq, @debug.Debug)
+
+pub struct LllOptions {
+  delta : @types.BigRat
+  max_swaps : Int
+} derive(Eq, @debug.Debug)
+pub fn LllOptions::default() -> Self raise @types.LatticeError
+pub fn LllOptions::new(@types.BigRat, max_swaps? : Int) -> Self raise @types.LatticeError
+pub fn LllOptions::strict() -> Self raise @types.LatticeError
+
+pub struct LllResult {
+  basis : @types.IntMat
+  transform : @types.IntMat
+  swaps : Int
+  delta : @types.BigRat
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
