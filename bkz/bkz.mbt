@@ -81,7 +81,8 @@ fn complete_primitive_row_unimodular(
 ) -> @types.IntMat raise @types.LatticeError {
   let d = p.length()
   let col = p.copy()
-  // Track W starting from I_d; right-multiply by (E_k^{-1})^T at each step.
+  // Track W starting from I_d; left-multiply by (E_k^{-1})^T at each step so
+  // W = (E_1^{-1})^T * ... * (E_{d-1}^{-1})^T has row 0 equal to p and |det(W)| == 1.
   let w = @types.IntMat::identity(d).to_rows()
   let mut i = d - 1
   while i >= 1 {
@@ -96,21 +97,19 @@ fn complete_primitive_row_unimodular(
       let bg = b / g
       col[i - 1] = g
       col[i] = 0N
-      // Right-multiply W's columns (i-1, i) by [[ag, bg], [-t, s]]
-      for r = 0; r < d; r = r + 1 {
-        let w0 = w[r][i - 1]
-        let w1 = w[r][i]
-        w[r][i - 1] = w0 * ag - w1 * t
-        w[r][i] = w0 * bg + w1 * s
+      // Left-multiply rows (i-1, i) of W by [[ag, bg], [-t, s]]
+      for c = 0; c < d; c = c + 1 {
+        let r0 = w[i - 1][c]
+        let r1 = w[i][c]
+        w[i - 1][c] = ag * r0 + bg * r1
+        w[i][c] = -t * r0 + s * r1
       }
     }
     i = i - 1
   }
-  // Ensure col[0] == +1 (if col[0] == -1, negate row 0 and column 0 preserves det;
-  // simpler: negate column 0 of W so row 0 becomes +p and |det(W)| == 1).
   if col[0] < 0N {
-    for r = 0; r < d; r = r + 1 {
-      w[r][0] = -w[r][0]
+    for c = 0; c < d; c = c + 1 {
+      w[0][c] = -w[0][c]
     }
   }
   @types.IntMat::from_rows(w)
