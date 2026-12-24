@@ -1,6 +1,6 @@
 import {
-  "int-lattice/int-lattice/types",
-  "int-lattice/int-lattice/normal",
+  "weiweihonghong0-cloud/int-lattice/types",
+  "weiweihonghong0-cloud/int-lattice/normal",
 }
 
 pkgtype(kind: "executable")

@@ -1,8 +1,8 @@
 import {
-  "int-lattice/int-lattice/types",
-  "int-lattice/int-lattice/arith",
-  "int-lattice/int-lattice/normal",
-  "int-lattice/int-lattice/diophantine",
-  "int-lattice/int-lattice/lll",
-  "int-lattice/int-lattice/bkz",
+  "weiweihonghong0-cloud/int-lattice/types",
+  "weiweihonghong0-cloud/int-lattice/arith",
+  "weiweihonghong0-cloud/int-lattice/normal",
+  "weiweihonghong0-cloud/int-lattice/diophantine",
+  "weiweihonghong0-cloud/int-lattice/lll",
+  "weiweihonghong0-cloud/int-lattice/bkz",
 } for "test"

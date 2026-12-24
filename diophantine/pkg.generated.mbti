@@ -1,10 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "int-lattice/int-lattice/diophantine"
+package "weiweihonghong0-cloud/int-lattice/diophantine"
 
 import {
-  "int-lattice/int-lattice/types",
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
+  "weiweihonghong0-cloud/int-lattice/types",
 }
 
 // Values

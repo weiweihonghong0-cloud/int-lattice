@@ -1,5 +1,5 @@
 import {
-  "int-lattice/int-lattice/lll",
+  "weiweihonghong0-cloud/int-lattice/lll",
 }
 
 pkgtype(kind: "executable")

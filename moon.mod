@@ -2,13 +2,13 @@
 // linear Diophantine solvers, and lattice basis reduction (LLL/BKZ/SVP/CVP)
 // in pure MoonBit.
 
-name = "int-lattice/int-lattice"
+name = "weiweihonghong0-cloud/int-lattice"
 
 version = "0.1.0"
 
 readme = "README.md"
 
-repository = "https://github.com/PENDING_OWNER/int-lattice"
+repository = "https://github.com/weiweihonghong0-cloud/int-lattice"
 
 license = "Apache-2.0"
 

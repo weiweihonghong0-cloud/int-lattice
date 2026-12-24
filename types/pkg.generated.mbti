@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "int-lattice/int-lattice/types"
+package "weiweihonghong0-cloud/int-lattice/types"
 
 import {
   "moonbitlang/core/bigint",
