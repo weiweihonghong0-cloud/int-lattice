@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "int-lattice/int-lattice/types"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn budget_exceeded(String) -> LatticeError
+
+pub fn empty_input(String) -> LatticeError
+
+pub fn invalid_parameter(String) -> LatticeError
+
+pub fn not_full_row_rank(String) -> LatticeError
+
+pub fn singular_matrix(String) -> LatticeError
+
+pub fn vec_add(Array[@bigint.BigInt], Array[@bigint.BigInt]) -> Array[@bigint.BigInt] raise LatticeError
+
+pub fn vec_dot(Array[@bigint.BigInt], Array[@bigint.BigInt]) -> @bigint.BigInt raise LatticeError
+
+pub fn vec_is_zero(Array[@bigint.BigInt]) -> Bool
+
+pub fn vec_norm_sq(Array[@bigint.BigInt]) -> @bigint.BigInt
+
+pub fn vec_scale(@bigint.BigInt, Array[@bigint.BigInt]) -> Array[@bigint.BigInt]
+
+pub fn vec_sub(Array[@bigint.BigInt], Array[@bigint.BigInt]) -> Array[@bigint.BigInt] raise LatticeError
+
+// Errors
+pub suberror LatticeError {
+  DimensionMismatch(String)
+  InvalidDimension(String)
+  InvalidParameter(String)
+  SingularMatrix(String)
+  EmptyInput(String)
+  NotFullRowRank(String)
+  DivisionByZero(String)
+  BudgetExceeded(String)
+  IndexOutOfBounds(String)
+} derive(Eq, @debug.Debug)
+pub impl Show for LatticeError
+
+// Types and methods
+pub struct BigRat {
+  // private fields
+} derive(Eq, @debug.Debug)
+pub fn BigRat::abs(Self) -> Self
+pub fn BigRat::ceil(Self) -> @bigint.BigInt
+pub fn BigRat::den(Self) -> @bigint.BigInt
+pub fn BigRat::div(Self, Self) -> Self raise LatticeError
+pub fn BigRat::floor(Self) -> @bigint.BigInt
+pub fn BigRat::from_bigint(@bigint.BigInt) -> Self
+pub fn BigRat::from_int(Int) -> Self
+pub fn BigRat::from_ints(Int, Int) -> Self raise LatticeError
+pub fn BigRat::is_negative(Self) -> Bool
+pub fn BigRat::is_positive(Self) -> Bool
+pub fn BigRat::is_zero(Self) -> Bool
+pub fn BigRat::new(@bigint.BigInt, @bigint.BigInt) -> Self raise LatticeError
+pub fn BigRat::num(Self) -> @bigint.BigInt
+pub fn BigRat::one() -> Self
+pub fn BigRat::round_nearest(Self) -> @bigint.BigInt
+pub fn BigRat::to_double_approx(Self) -> Double
+pub fn BigRat::zero() -> Self
+pub impl Add for BigRat
+pub impl Compare for BigRat
+pub impl Mul for BigRat
+pub impl Neg for BigRat
+pub impl Show for BigRat
+pub impl Sub for BigRat
+
+pub struct IntMat {
+  // private fields
+} derive(Eq, @debug.Debug)
+pub fn IntMat::add(Self, Self) -> Self raise LatticeError
+pub fn IntMat::add_mul_col(Self, Int, Int, @bigint.BigInt) -> Unit raise LatticeError
+pub fn IntMat::add_mul_row(Self, Int, Int, @bigint.BigInt) -> Unit raise LatticeError
+pub fn IntMat::clone(Self) -> Self
+pub fn IntMat::col(Self, Int) -> Array[@bigint.BigInt] raise LatticeError
+pub fn IntMat::cols(Self) -> Int
+pub fn IntMat::from_flat(Int, Int, Array[@bigint.BigInt]) -> Self raise LatticeError
+pub fn IntMat::from_int64s(Array[Array[Int64]]) -> Self raise LatticeError
+pub fn IntMat::from_ints(Array[Array[Int]]) -> Self raise LatticeError
+pub fn IntMat::from_rows(Array[Array[@bigint.BigInt]]) -> Self raise LatticeError
+pub fn IntMat::get(Self, Int, Int) -> @bigint.BigInt raise LatticeError
+pub fn IntMat::gram_matrix(Self) -> Self
+pub fn IntMat::hadamard_bound_sq(Self) -> @bigint.BigInt
+pub fn IntMat::hstack(Self, Self) -> Self raise LatticeError
+pub fn IntMat::identity(Int) -> Self raise LatticeError
+pub fn IntMat::is_identity(Self) -> Bool
+pub fn IntMat::is_square(Self) -> Bool
+pub fn IntMat::is_zero(Self) -> Bool
+pub fn IntMat::mul(Self, Self) -> Self raise LatticeError
+pub fn IntMat::mul_left_vec(Self, Array[@bigint.BigInt]) -> Array[@bigint.BigInt] raise LatticeError
+pub fn IntMat::mul_vec(Self, Array[@bigint.BigInt]) -> Array[@bigint.BigInt] raise LatticeError
+pub fn IntMat::neg(Self) -> Self
+pub fn IntMat::neg_col(Self, Int) -> Unit raise LatticeError
+pub fn IntMat::neg_row(Self, Int) -> Unit raise LatticeError
+pub fn IntMat::row(Self, Int) -> Array[@bigint.BigInt] raise LatticeError
+pub fn IntMat::rows(Self) -> Int
+pub fn IntMat::scale(Self, @bigint.BigInt) -> Self
+pub fn IntMat::set(Self, Int, Int, @bigint.BigInt) -> Unit raise LatticeError
+pub fn IntMat::sub(Self, Self) -> Self raise LatticeError
+pub fn IntMat::submatrix(Self, Int, Int, Int, Int) -> Self raise LatticeError
+pub fn IntMat::swap_cols(Self, Int, Int) -> Unit raise LatticeError
+pub fn IntMat::swap_rows(Self, Int, Int) -> Unit raise LatticeError
+pub fn IntMat::to_rows(Self) -> Array[Array[@bigint.BigInt]]
+pub fn IntMat::transpose(Self) -> Self
+pub fn IntMat::vstack(Self, Self) -> Self raise LatticeError
+pub fn IntMat::zeros(Int, Int) -> Self raise LatticeError
+pub impl Show for IntMat
+
+// Type aliases
+
+// Traits
