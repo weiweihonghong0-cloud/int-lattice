@@ -3,15 +3,15 @@ test "BigRat normalization, arithmetic, and rounding" {
   let a = BigRat::from_ints(-6, -9)
   assert_eq(a.num(), 2N)
   assert_eq(a.den(), 3N)
-  assert_eq(a.to_string(), "2/3")
+  assert_eq(Show::to_string(a), "2/3")
 
   let b = BigRat::from_ints(5, -10)
   assert_eq(b.num(), -1N)
   assert_eq(b.den(), 2N)
-  assert_eq((a + b).to_string(), "1/6")
-  assert_eq((a - b).to_string(), "7/6")
-  assert_eq((a * b).to_string(), "-1/3")
-  assert_eq(a.div(b).to_string(), "-4/3")
+  assert_eq(Show::to_string(a + b), "1/6")
+  assert_eq(Show::to_string(a - b), "7/6")
+  assert_eq(Show::to_string(a * b), "-1/3")
+  assert_eq(Show::to_string(a.div(b)), "-4/3")
   assert_eq(BigRat::zero().is_zero(), true)
   assert_eq(b.abs(), BigRat::from_ints(1, 2))
 
@@ -81,9 +81,13 @@ test "IntMat operations and elementary transforms" {
   assert_eq(vec_norm_sq([3N, -4N]), 25N)
 
   // Verify error formatting
-  assert_true(invalid_parameter("x").to_string().contains("InvalidParameter"))
-  assert_true(singular_matrix("x").to_string().contains("SingularMatrix"))
-  assert_true(empty_input("x").to_string().contains("EmptyInput"))
-  assert_true(not_full_row_rank("x").to_string().contains("NotFullRowRank"))
-  assert_true(budget_exceeded("x").to_string().contains("BudgetExceeded"))
+  assert_true(
+    Show::to_string(invalid_parameter("x")).contains("InvalidParameter"),
+  )
+  assert_true(Show::to_string(singular_matrix("x")).contains("SingularMatrix"))
+  assert_true(Show::to_string(empty_input("x")).contains("EmptyInput"))
+  assert_true(
+    Show::to_string(not_full_row_rank("x")).contains("NotFullRowRank"),
+  )
+  assert_true(Show::to_string(budget_exceeded("x")).contains("BudgetExceeded"))
 }

@@ -22,7 +22,7 @@ test "Simplicial homology of RP^2 and Klein bottle captures Z/2Z torsion" {
   let h1_rp2 = homology_from_boundaries(d1_rp2, d2_rp2)
   assert_eq(h1_rp2.betti, 0)
   assert_eq(h1_rp2.torsion, [2N])
-  assert_eq(h1_rp2.to_string(), "Z/2Z")
+  assert_eq(Show::to_string(h1_rp2), "Z/2Z")
 
   // Minimal CW complex for Klein bottle:
   // C_2 = Z (1 face), C_1 = Z^2 (edges a, b), C_0 = Z (1 vertex)
@@ -32,12 +32,12 @@ test "Simplicial homology of RP^2 and Klein bottle captures Z/2Z torsion" {
   let h1_klein = homology_from_boundaries(d1_klein, d2_klein)
   assert_eq(h1_klein.betti, 1)
   assert_eq(h1_klein.torsion, [2N])
-  assert_eq(h1_klein.to_string(), "Z (+) Z/2Z")
+  assert_eq(Show::to_string(h1_klein), "Z (+) Z/2Z")
 
   // 2-Torus T^2: C_2 = Z, C_1 = Z^2, C_0 = Z; d_1 = [0, 0], d_2 = [[0], [0]]
   let d2_torus = @types.IntMat::from_ints([[0], [0]])
   let h1_torus = homology_from_boundaries(d1_klein, d2_torus)
   assert_eq(h1_torus.betti, 2)
   assert_eq(h1_torus.torsion, [])
-  assert_eq(h1_torus.to_string(), "Z^2")
+  assert_eq(Show::to_string(h1_torus), "Z^2")
 }
