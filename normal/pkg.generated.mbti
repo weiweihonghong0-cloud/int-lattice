@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "int-lattice/int-lattice/normal"
+
+import {
+  "int-lattice/int-lattice/types",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn hnf_col(@types.IntMat) -> HnfColResult raise @types.LatticeError
+
+pub fn hnf_row(@types.IntMat) -> HnfRowResult raise @types.LatticeError
+
+pub fn verify_hnf_col(@types.IntMat, HnfColResult) -> Bool raise @types.LatticeError
+
+pub fn verify_hnf_row(@types.IntMat, HnfRowResult) -> Bool raise @types.LatticeError
+
+// Errors
+
+// Types and methods
+pub struct HnfColResult {
+  h : @types.IntMat
+  v : @types.IntMat
+  pivots : Array[Int]
+  rank : Int
+} derive(Eq, @debug.Debug)
+
+pub struct HnfRowResult {
+  h : @types.IntMat
+  u : @types.IntMat
+  pivots : Array[Int]
+  rank : Int
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
